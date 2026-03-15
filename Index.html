@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tages-Spruch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .spruch-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        .spruch {
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="spruch-box">
+    <div class="spruch" id="spruch"></div>
+</div>
+
+<script>
+    const sprueche = [
+        "Heute ist ein guter Tag für ein Lächeln.",
+        "Du bist stärker, als du denkst.",
+        "Jeder Tag ist eine neue Chance.",
+        "Kleine Schritte führen auch ans Ziel.",
+        "Glaube an dich – du kannst das.",
+        "Ein freundliches Wort kann ein Leben verändern.",
+        "Mach heute etwas, das dich glücklich macht.",
+        "Du bist genau richtig, so wie du bist.",
+        "Auch der längste Weg beginnt mit dem ersten Schritt.",
+        "Freude ist die einfachste Form der Dankbarkeit."
+    ];
+
+    // Tagesnummer im Jahr bestimmen
+    const heute = new Date();
+    const start = new Date(heute.getFullYear(), 0, 0);
+    const diff = heute - start;
+    const einTag = 1000 * 60 * 60 * 24;
+    const tagDesJahres = Math.floor(diff / einTag);
+
+    // Spruch auswählen
+    const index = tagDesJahres % sprueche.length;
+    document.getElementById("spruch").textContent = sprueche[index];
+</script>
+
+</body>
+</html>
